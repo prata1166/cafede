@@ -1,0 +1,34 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<meta name="GENERATOR" content="Microsoft FrontPage 4.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+</head>
+
+<body bgproperties="fixed" background="<%?ximagem%>fundo.gif" leftmargin="40">
+
+
+<%
+wemail=alltrim(fox.getformvar('email'))
+wpagina=alltrim(fox.getpar('pagina'))
+htmuse('email')
+wflag2=htmisemail(wemail)
+set order to email
+if wflag2
+	wflag=seek(wemail)
+	if not wflag
+		d=xnetins()
+		replace email with wemail
+	endif
+	? htmtitle('O seu Email ficou registado')
+	? htmnewline()
+	? htmtxt('Sempre que existirem novidades será avisado')
+	? htmnewline()
+	? htmtxt('Obrigado')
+else
+	? htmtitle('Email não Válido')
+endif
+? htmprevnext('/afp/afp.dll?\\cafede\dadosin.afp?pagina='+wpagina,'')
+? htmendpage()
+%>

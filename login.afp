@@ -1,0 +1,5 @@
+<%
+? htmbeginpage('Login')
+? htmlogin('http:\\fapa.homeip.net/afp/afp.dll?\\cafede\login1.afp?!'+fox.ccookie)
+? htmendpage()
+%>

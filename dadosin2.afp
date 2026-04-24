@@ -1,0 +1,38 @@
+<%
+
+? htmbeginpage('Grava dados')
+if xpass
+	wpagina=alltrim(fox.getpar('pagina'))
+	waccao=alltrim(fox.getformvar('accao'))
+	htmuse('dadosin')
+	set order to pagina
+	if waccao='Gravar'
+		wflag=seek(wpagina)
+		if wflag
+			replace titulo with alltrim(fox.getformvar('titulo'))
+			replace texto with alltrim(fox.getformvar('texto'))
+		endif
+		if wpagina<>'news'
+    	     select 0
+	         htmuse('email')
+        	 go top
+    	        wmsg='Estao disponiveis alteracoes no site de  cafede http://cafede.veridu.pt na pagina '+alltrim(dadosin.titulo)
+	         scan
+        	 	d=htmenvmail(alltrim(email.email),'Alteracoes ao site de cafede',alltrim(wmsg),'','cafede','cafede@veridu.pt')
+    	        
+	         endscan
+		else
+			copy memo texto to "news.txt"
+		endif
+		? htmtitle('Alterações Executadas com Sucesso')
+		? htmprevnext('../afp/afp.dll?\\cafede\dadosin1.afp?!'+fox.ccookie,'')
+	else
+		fox.cparameter ='?!'+fox.ccookie
+		fox.call='dadosin1.afp'
+	endif
+else
+	? htmtitle('Tempo destinado à transacção esgotado')
+	? htmprevnext('../afp/afp.dll?\\cafede\dadosin1.afp?!'+fox.ccookie,'')
+endif
+? htmendpage()
+%>

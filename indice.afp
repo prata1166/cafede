@@ -1,0 +1,35 @@
+<%
+? htmbeginpage('Indice')
+? htmtitle('Indice')
+dimension xx(14,2)
+xx(1,1)='A aldeia'
+xx(2,1)='Localização'
+xx(3,1)='A ver'
+xx(4,1)='Historia'
+xx(5,1)='Romarias'
+xx(6,1)='Gastronomia'
+xx(7,1)='Clube desportivo'
+xx(8,1)='Noticias'
+xx(9,1)='Junta de Freguesia'
+xx(10,1)='Amigos de Cafede'
+xx(11,1)='Contactos'
+xx(12,1)='Agradecimentos'
+xx(13,1)='Home'
+xx(14,1)='Artes e Letras'
+xx(1,2)=xrotinas+'construcao.afp'
+xx(2,2)=xpath+('local.htm')
+xx(3,2)=xpath+('monumentos.htm')
+xx(4,2)=xpath+'construcao.afp'
+xx(5,2)=xpath+('romaria.htm')
+xx(6,2)=xpath+'dadosin.afp?pagina=gastronomia'
+xx(7,2)=xpath+'dadosin.afp?pagina=clube'
+xx(8,2)=xpath+'dadosin.afp?pagina=noticias'
+xx(9,2)='http://www.cm-castelobranco.pt/freguesias/cafede.htm'
+xx(10,2)=xpath+'dadosin.afp?pagina=amigos'
+xx(11,2)=xpath+('informacoes.htm')
+xx(12,2)=xpath+('agradecimento.htm')
+xx(13,2)=xpath+('main.afp')
+xx(14,2)=xpath+'dadosin.afp?pagina=artes'
+? htmindex(@xx,' ')
+? htmendpage()
+%>

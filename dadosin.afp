@@ -1,0 +1,48 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<meta name="GENERATOR" content="Microsoft FrontPage 4.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+</head>
+
+<body bgproperties="fixed" background="<%?ximagem%>fundo.gif" leftmargin="40">
+
+<%
+HTMUSE('DADOSIN')
+SET ORDER TO PAGINA
+WPAGINA=alltrim(FOX.GETPAR('pagina'))
+if seek(wpagina)
+	%>
+	<table border="0" width="100%">
+	  <tr>
+    	<td width="100%" bgcolor="#008000">
+	      <marquee direction="right" style="font-size: .5in"><%? alltrim(dadosin.titulo)%></marquee>
+    	</td>
+	  </tr>
+	</table>
+<table border="1" width="100%">
+  <tr>
+    <td width="33%">Se desejar ser avisado sobre mudancas na pagina deixe&nbsp;
+      o seu email</td>
+    <td width="67%">
+      <form method="POST" action="<%? '/afp/afp.dll?\\cafede\email.afp?pagina='+wpagina%>">
+        <p><input type="text" name="email" size="34"><input type="submit" value="Enviar" name="B1"></p>
+      </form>
+      <p>&nbsp;</td>
+  </tr>
+</table>
+
+	<%
+	? htmtitle(alltrim(dadosin.titulo))
+	? htmnewline(2)
+	? fox.out(alltrim(dadosin.texto))
+else
+	? htmtitle('Dados Incorrectos')
+endif
+%>
+</body>
+
+</html>
+<html>
+

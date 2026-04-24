@@ -1,0 +1,19 @@
+<%
+? htmbeginpage('Login 1')
+htmuse('ini')
+wlogin=alltrim(fox.getformvar('username'))
+wpassword=alltrim(fox.getformvar('password'))
+wdlogin=alltrim(ini.login)
+wdpassword=alltrim(ini.password)
+xpass=.f.
+close database
+xpass=iif(wpassword=wdpassword and wlogin=wdlogin,.t.,.f.)
+if xpass
+	fox.cparameter=fox.cparameter+'!'+fox.ccookie
+	fox.call='dadosin1.afp'
+else
+	? htmtitle('Erro-Dados Incorrectos')
+	? htmprevnext('http:\\fapa.homeip.net/afp/afp.dll?\\cafede\login.afp?!'+fox.ccookie,'')
+endif
+? htmendpage()
+%>

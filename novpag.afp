@@ -1,0 +1,9 @@
+<%
+? htmbeginpage('kjk')
+	d=htmuse('dadosin')
+	append blank
+	replace pagina with 'news'
+	append blank
+	replace pagina with 'Banner de Noticias'
+? htmendpage()
+%>

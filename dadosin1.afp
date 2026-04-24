@@ -1,0 +1,41 @@
+<%
+do application
+? htmbeginpage('Entrada de dados')
+dimension xx(6,2)
+if xpass
+	? htmtitle('Introdução de Alterações')
+	wpagina=alltrim(fox.getpar('pagina'))
+	if empty(wpagina)
+		xx(1,1)='Noticias'
+		xx(2,1)='Clube Desportivo'
+		xx(3,1)='Amigos de Cafede'
+		xx(4,1)='Gastronomia'
+		xx(5,1)='Artes e Letras'
+		xx(6,1)='Banner Noticias'
+		xx(1,2)='../afp/afp.dll?\\cafede\dadosin1.afp?!'+fox.ccookie+'&pagina=noticias'
+		xx(2,2)='../afp/afp.dll?\\cafede\dadosin1.afp?!'+fox.ccookie+'&pagina=clube'
+		xx(3,2)='../afp/afp.dll?\\cafede\dadosin1.afp?!'+fox.ccookie+'&pagina=amigos'
+		xx(4,2)='../afp/afp.dll?\\cafede\dadosin1.afp?!'+fox.ccookie+'&pagina=gastronomia'
+		xx(5,2)='../afp/afp.dll?\\cafede\dadosin1.afp?!'+fox.ccookie+'&pagina=artes'
+		xx(6,2)='../afp/afp.dll?\\cafede\dadosin1.afp?!'+fox.ccookie+'&pagina=news'
+
+		? htmindex(@xx,' ','')
+	else
+		htmuse('dadosin')
+		set order to pagina
+		d=seek(wpagina)
+		%>
+		<form method="POST" action="<%? '../afp/afp.dll?\\cafede\dadosin2.afp?!'+fox.ccookie+'&pagina='+wpagina%>">		
+		  <p><b>Titulo:</b><input type="text" name="titulo" value="<%? alltrim(dadosin.titulo)%>"size="98"></p>
+		  <p><b><font size="5">Texto:</font></b></p>
+		  <p><textarea rows="10" name="texto" cols="89"><%? alltrim(dadosin.texto)%></textarea></p>
+		  <p align="center"><input type="submit" value="Gravar" name="accao"><input type="submit" value="Cancelar" name="B2"></p>
+		</form>
+
+		<%
+	endif
+else
+	? htmtitle('Tempo destinado à transacção esgotado')
+endif
+? htmendpage()
+%>

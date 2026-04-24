@@ -1,0 +1,17 @@
+<HTML>
+<HEAD>
+<TITLE>Sambar Server Administration</TITLE>
+</HEAD>
+<STYLE>
+BODY {
+    COLOR:          #000000;
+    FONT-FAMILY:    Arial,Helvetica,sans-serif;
+    TEXT-DECORATION:none;
+}
+<%
+use xx
+append blank
+replace sd with time()
+%>
+</BODY>
+</HTML>
